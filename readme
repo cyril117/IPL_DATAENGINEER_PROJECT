@@ -1,0 +1,143 @@
+🏏 IPL Data Analysis using Databricks & PySpark
+📌 Project Overview
+
+This project analyzes Indian Premier League (IPL) cricket data from 2008–2017 using Databricks, PySpark, AWS S3, and Unity Catalog.
+
+The goal of this project is to build an end-to-end big data analytics pipeline capable of processing large-scale cricket datasets and generating meaningful insights related to:
+
+Player performance
+Team strategies
+Match outcomes
+Season trends
+Venue statistics
+
+The project processes over 150K+ ball-by-ball records across multiple interconnected datasets.
+
+📂 Dataset Information
+
+The project uses IPL datasets containing:
+
+Dataset	Description
+Matches	Match-level information
+Deliveries	Ball-by-ball data
+Players	Player details
+Teams	Team information
+Venues	Stadium and location details
+📊 Dataset Size
+150,451 Ball-by-ball records
+637 Matches
+497 Players
+14 Teams
+🏗️ Architecture
+
+AWS S3 → Databricks → Unity Catalog → PySpark Transformations → Analytics & Visualizations
+
+🛠️ Tech Stack
+Technology	Purpose
+Databricks	Data Engineering Platform
+PySpark	Distributed Data Processing
+Spark SQL	Querying & Analytics
+AWS S3	Data Storage
+Unity Catalog	Data Governance
+Python	Data Processing
+Apache Spark	Big Data Engine
+⚙️ Project Workflow
+1️⃣ Data Ingestion
+Uploaded raw IPL datasets into AWS S3
+Connected Databricks with S3 bucket
+Loaded CSV datasets into Unity Catalog managed tables
+2️⃣ Data Cleaning & Transformation
+
+Performed:
+
+Null value handling
+Data type conversion
+Column standardization
+Duplicate removal
+Match & player data enrichment
+3️⃣ Data Analysis using PySpark
+
+Implemented:
+
+Aggregations
+GroupBy operations
+Window Functions
+Multi-table joins
+Ranking functions
+Performance metrics calculations
+4️⃣ Visualization & Insights
+
+Created interactive charts for:
+
+Top run scorers
+Team win analysis
+Strike rate comparison
+Boundary analysis
+Wicket statistics
+Season-wise trends
+🔍 Key Insights
+🏏 Batting Insights
+SK Raina scored the highest runs: 4,548
+Virat Kohli scored 969 runs in IPL 2016
+Chris Gayle hit the highest number of sixes: 266
+Gautam Gambhir hit the most fours: 484
+🎯 Bowling Insights
+Lasith Malinga took the most wickets: 154
+Bowlers performed better while defending low totals in specific venues
+🏆 Team Insights
+Mumbai Indians won the highest matches: 91
+Teams choosing to field after winning toss won 55% matches
+📊 Visualizations Created
+
+✅ Bar Charts
+✅ Line Charts
+✅ Pie Charts
+✅ Scatter Plots
+✅ Combo Charts
+✅ Season Trend Analysis
+
+📈 Sample Analysis Queries
+Top Run Scorers
+top_runs = deliveries.groupBy("batsman") \
+    .sum("batsman_runs") \
+    .orderBy("sum(batsman_runs)", ascending=False)
+Highest Wicket Takers
+top_wickets = deliveries.filter(col("dismissal_kind").isNotNull()) \
+    .groupBy("bowler") \
+    .count() \
+    .orderBy("count", ascending=False)
+🚀 Project Highlights
+
+✔️ End-to-End Big Data Pipeline
+✔️ Real-world Sports Analytics Use Case
+✔️ Large-scale Data Processing using Spark
+✔️ Distributed Computing with PySpark
+✔️ Cloud-based Data Engineering Architecture
+✔️ Interactive Data Visualization
+
+📸 Dashboard & Visualization Preview
+
+Add screenshots of:
+
+Top Run Scorers Chart
+Team Wins Analysis
+Strike Rate Comparison
+Season-wise Trends
+Scatter Plot Analysis
+📚 Learning Outcomes
+
+Through this project, I gained hands-on experience in:
+
+Big Data Processing
+PySpark Transformations
+Spark SQL
+Cloud Storage Integration
+Data Engineering Pipelines
+Sports Data Analytics
+Visualization & Storytelling
+🔗 Future Enhancements
+Real-time IPL streaming analytics
+ML model for match prediction
+Player performance forecasting
+Power BI/Tableau dashboard integration
+Advanced analytics using Spark MLlib
